@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081b18">
+<meta name="description" content="Striker Arena – ein schnelles, kostenloses Arcade-Fussballspiel mit Sticker-Sammlung.">
+<title>Striker Arena – Football Match</title>
+<style>
+:root{color-scheme:dark;--bg:#071714;--panel:#102722;--panel2:#16352d;--line:#285044;--lime:#c9f36a;--mint:#7ee0b0;--text:#f1f8f2;--muted:#a7c0b5;--red:#ff6b69;--blue:#68b9ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1d4938 0,#0a201b 45%,#06110f 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text)}
+button{font:inherit;cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:22px 18px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--lime);color:#13251b;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 28px #c9f36a33}.brand h1{font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:.04em}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.pill{background:#18382f;border:1px solid var(--line);padding:9px 13px;border-radius:999px;color:var(--mint);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}.main,.side{background:linear-gradient(160deg,#122b25,#0d211d);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px #0005}.main{padding:16px}.scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.score{display:flex;align-items:center;gap:12px}.team{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.numbers{font-size:28px;font-weight:850;letter-spacing:.05em}.timer{font-variant-numeric:tabular-nums;background:#071612;border:1px solid #315548;border-radius:12px;padding:8px 13px;font-size:20px;font-weight:800;color:var(--lime)}.canvasbox{position:relative;border-radius:16px;overflow:hidden;background:#174d36;border:1px solid #447b57}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#06140dcc;backdrop-filter:blur(5px);padding:20px;text-align:center}.overlay[hidden]{display:none}.modal{max-width:400px}.modal h2{font-size:clamp(26px,4vw,40px);margin:0 0 8px}.modal p{color:#c2d5ca;line-height:1.5}.primary{background:var(--lime);color:#15251a;font-weight:850;padding:12px 22px;border-radius:12px;box-shadow:0 7px 22px #c9f36a22}.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}.controlsline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:13px;color:var(--muted);font-size:12px}.keys{display:flex;gap:5px;flex-wrap:wrap}.key{padding:4px 7px;background:#1a3a30;border:1px solid #315849;border-radius:6px;color:#eaf7ed;font-weight:700}
+.side{padding:18px}.side h2{font-size:17px;margin:0 0 12px}.side p{color:var(--muted);font-size:13px;line-height:1.5}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.stat{background:#0a1d18;border:1px solid #25473b;padding:11px;border-radius:12px}.stat b{display:block;font-size:22px;color:var(--lime)}.stat span{font-size:11px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:17px 0}.stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.sticker{aspect-ratio:1;border-radius:12px;background:#0a1c17;border:1px solid #2a4d40;display:grid;place-items:center;font-size:25px;position:relative}.sticker.locked{filter:grayscale(1);opacity:.35}.sticker small{position:absolute;bottom:3px;right:5px;font-size:9px;color:#c8d9d0}.sidefoot{margin-top:12px;font-size:11px;color:#8fa99d}.mobilecontrols{display:none;justify-content:space-between;align-items:center;margin-top:14px;gap:18px}.pad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px);gap:5px}.pad button,.shoot{background:#21483a;color:#f1fff5;border:1px solid #47755f;border-radius:10px;font-weight:800;touch-action:none;user-select:none}.pad button:active,.shoot:active{background:#477d5d}.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}.shoot{background:#c9f36a;color:#17271a;padding:0 22px;height:88px;border-radius:18px}.notice{min-height:18px;color:var(--mint);font-size:12px;margin-top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.side .divider{display:none}.side .collection{grid-column:1/-1;margin-top:12px}.mobilecontrols{display:flex}.controlsline{display:none}}
+@media(max-width:520px){.wrap{padding:13px 10px 25px}.main{padding:9px}.side{padding:14px}.top{align-items:flex-start}.pill{font-size:11px}.team{font-size:10px}.numbers{font-size:23px}.timer{font-size:17px;padding:7px 9px}.controlsline{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">⚽</div><div><h1>STRIKER ARENA</h1><p>Football match · arcade edition</p></div></div><div class="pill">🏆 Saison 01 · Offline-Spiel</div></header>
+<div class="layout">
+<main class="main">
+<div class="scorebar"><div class="score"><div><div class="team">Grün · Du</div><div class="numbers" id="score">0 : 0</div></div></div><div class="timer" id="timer">01:30</div><div class="team" style="text-align:right">Blau · CPU</div></div>
+<div class="canvasbox"><canvas id="field" width="960" height="540" aria-label="Fussballfeld"></canvas>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="overlayTitle">Anpfiff! ⚽</h2><p id="overlayText">Dribble an den Gegnern vorbei und schiesse ins rechte Tor. Sammle Siege für neue Sticker.</p><button class="primary" id="startBtn">MATCH STARTEN</button></div></div></div>
+<div class="mobilecontrols"><div class="pad"><button class="up" data-key="ArrowUp">▲</button><button class="left" data-key="ArrowLeft">◀</button><button class="down" data-key="ArrowDown">▼</button><button class="right" data-key="ArrowRight">▶</button></div><button class="shoot" data-key="Space">SCHIESSEN<br>⚽</button></div>
+<div class="controlsline"><span>Steuerung</span><div class="keys"><span class="key">W A S D</span><span class="key">← ↑ ↓ →</span><span class="key">LEERTASTE</span></div><span>90 Sekunden pro Match</span></div><div class="notice" id="notice" aria-live="polite"></div>
+</main>
+<aside class="side"><div><h2>Deine Match-Stats</h2><p>Jedes Match zählt. Gewinne Spiele, um deine Sticker-Sammlung zu erweitern.</p><div class="statgrid"><div class="stat"><b id="wins">0</b><span>Siege</span></div><div class="stat"><b id="played">0</b><span>Matches</span></div><div class="stat"><b id="goals">0</b><span>Tore</span></div><div class="stat"><b id="best">—</b><span>Bestes Ergebnis</span></div></div></div><div class="collection"><div class="divider"></div><h2>⭐ Sticker-Sammlung</h2><p id="stickerCount">0 von 8 Stickern freigeschaltet</p><div class="stickers" id="stickers"></div><div class="sidefoot">Fortschritt wird auf diesem Gerät gespeichert.</div></div></aside>
+</div>
+</div>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=960,H=540,keys=new Set(),stickers=[['⚽','Ball-Profi',1],['🥅','Treffsicher',3],['🧤','Torwart-Wand',5],['🔥','Heiss gelaufen',8],['⚡','Blitzfuss',12],['🏅','Champion',1,'win'],['👑','Arena-König',5,'win'],['🌟','Legende',10,'win']];
+let state='ready',time=90,last=0,score=0,opp=0,shots=0,player,ball,enemies,teammates,particles=[],raf=0;
+let save=load();
+function load(){try{return Object.assign({wins:0,played:0,goals:0,best:'—',unlocked:[]},JSON.parse(localStorage.getItem('strikerArenaSave')||'{}'))}catch{return {wins:0,played:0,goals:0,best:'—',unlocked:[]}}}
+function persist(){try{localStorage.setItem('strikerArenaSave',JSON.stringify(save))}catch{} renderStats()}
+function renderStats(){$('wins').textContent=save.wins;$('played').textContent=save.played;$('goals').textContent=save.goals;$('best').textContent=save.best;$('stickerCount').textContent=save.unlocked.length+' von 8 Stickern freigeschaltet';$('stickers').innerHTML=stickers.map((s,i)=>'<div class="sticker '+(save.unlocked.includes(i)?'':'locked')+'" title="'+s[1]+'">'+s[0]+'<small>'+(save.unlocked.includes(i)?'✓':'🔒')+'</small></div>').join('')}
+function reset(){time=90;score=0;opp=0;shots=0;player={x:250,y:270,r:17,vx:0,vy:0};ball={x:300,y:270,vx:0,vy:0,r:10,owner:'player'};enemies=[{x:490,y:150,r:17},{x:570,y:270,r:17},{x:490,y:390,r:17},{x:760,y:270,r:18}];teammates=[{x:350,y:130,r:15},{x:350,y:410,r:15}];particles=[];updateHUD()}
+function updateHUD(){$('score').textContent=score+' : '+opp;$('timer').textContent=String(Math.ceil(time/60)).padStart(2,'0')+':'+String(Math.ceil(time%60)).padStart(2,'0')}
+function begin(){cancelAnimationFrame(raf);reset();state='playing';$('overlay').hidden=true;last=performance.now();raf=requestAnimationFrame(loop)}
+function finish(){state='over';save.played++;save.goals+=score;if(score>opp){save.wins++;$('overlayTitle').textContent='Sieg! 🏆';$('overlayText').textContent='Stark gespielt! Du hast das Match gewonnen.';unlock();}else if(score===opp){$('overlayTitle').textContent='Unentschieden 🤝';$('overlayText').textContent='Gutes Match! Beim nächsten Mal holst du dir den Sieg.';}else{$('overlayTitle').textContent='Gutes Spiel!';$('overlayText').textContent='Weiter trainieren – dein nächster Sieg wartet.';}if(save.best==='—'||score>Number(String(save.best).split(':')[0]))save.best=score+':'+opp;persist();$('startBtn').textContent='NOCHMAL SPIELEN';$('overlay').hidden=false;updateHUD()}
+function unlock(){stickers.forEach((s,i)=>{const amount=s[3]==='win'?save.wins:save.goals;if(amount>=s[2]&&!save.unlocked.includes(i)){save.unlocked.push(i);$('notice').textContent='Neuer Sticker freigeschaltet: '+s[0]+' '+s[1]+'!'}})}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function shoot(){if(state!=='playing')return;if(dist(player,ball)<58){const dx=960-player.x,dy=270-player.y,mag=Math.hypot(dx,dy)||1;ball.vx=dx/mag*510;ball.vy=dy/mag*510;ball.owner='free';shots++;}}
+function loop(now){if(state!=='playing')return;const dt=Math.min((now-last)/1000,.04);last=now;time-=dt;if(time<=0){time=0;finish();draw();return}update(dt);draw();updateHUD();raf=requestAnimationFrame(loop)}
+function update(dt){let dx=(keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0),dy=(keys.has('ArrowDown')||keys.has('KeyS')?1:0)-(keys.has('ArrowUp')||keys.has('KeyW')?1:0);let m=Math.hypot(dx,dy)||1;player.vx=dx/m*230;player.vy=dy/m*230;player.x=clamp(player.x+player.vx*dt,35,925);player.y=clamp(player.y+player.vy*dt,45,495);
+if(dist(player,ball)<35&&ball.owner!=='enemy'){ball.x=player.x+Math.cos(Math.atan2(dy||0,dx||1))*25;ball.y=player.y+Math.sin(Math.atan2(dy||0,dx||1))*25;ball.vx=player.vx*.45;ball.vy=player.vy*.45;ball.owner='player'}else if(ball.owner==='player'){ball.x+=player.vx*dt*.15;ball.y+=player.vy*dt*.15}
+enemies.forEach((e,i)=>{let target= i===3?ball:player;let ax=target.x-e.x,ay=target.y-e.y,d=Math.hypot(ax,ay)||1,speed=i===3?145:95;e.x=clamp(e.x+ax/d*speed*dt,35,925);e.y=clamp(e.y+ay/d*speed*dt,45,495);if(dist(e,ball)<e.r+ball.r+4&&ball.owner!=='player'){ball.owner='enemy';ball.vx=-190;ball.vy=(270-e.y)*1.5;ball.x=e.x-20;ball.y=e.y}}); 
+if(ball.owner==='free'||ball.owner==='enemy'){ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.vx*=Math.pow(.985,dt*60);ball.vy*=Math.pow(.985,dt*60)}
+if(ball.y<25||ball.y>515){ball.y=clamp(ball.y,25,515);ball.vy*=-.7}
+if(ball.x<20||ball.x>940){if(ball.y>205&&ball.y<335){if(ball.x>940){score++;save.goals++;unlock();$('notice').textContent='TOOOR! ⚽';}else{opp++;$('notice').textContent='Gegentor – weiterkämpfen!'}resetBall();}else{ball.x=clamp(ball.x,20,940);ball.vx*=-.7}}
+if(ball.owner==='enemy'&&dist(enemies[3],ball)<32&&Math.random()<.012){ball.vx=-250;ball.vy=(270-ball.y)*.5;ball.owner='free'}
+}
+function resetBall(){ball={x:480,y:270,vx:0,vy:0,r:10,owner:'player'};player.x=250;player.y=270;enemies.forEach((e,i)=>{e.x=490+(i%2)*120;e.y=130+i*90})}
+function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#17613d';ctx.fillRect(0,0,W,H);for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#1a6842':'#1d7047';ctx.fillRect(i*96,0,96,H)}
+ctx.strokeStyle='#d6f0d5';ctx.lineWidth=3;ctx.strokeRect(24,24,912,492);ctx.beginPath();ctx.moveTo(480,24);ctx.lineTo(480,516);ctx.stroke();ctx.beginPath();ctx.arc(480,270,72,0,Math.PI*2);ctx.stroke();ctx.strokeRect(24,165,120,210);ctx.strokeRect(816,165,120,210);ctx.strokeRect(24,215,48,110);ctx.strokeRect(888,215,48,110);ctx.fillStyle='#e6f3df';ctx.fillRect(0,205,25,130);ctx.fillRect(935,205,25,130);
+teammates.forEach(t=>drawPlayer(t,'#a9e8c5','T'));enemies.forEach(e=>drawPlayer(e,'#61b5ff',''));drawPlayer(player,'#d0f36b','YOU');
+ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#24352c';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(ball.x,ball.y,3,0,Math.PI*2);ctx.fillStyle='#1d3328';ctx.fill();
+}
+function drawPlayer(p,color,label){ctx.beginPath();ctx.ellipse(p.x,p.y+12,p.r*.95,6,0,0,Math.PI*2);ctx.fillStyle='#08211788';ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#eaffef';ctx.stroke();if(label){ctx.fillStyle='#092018';ctx.font='bold 8px system-ui';ctx.textAlign='center';ctx.fillText(label,p.x,p.y+3)}}
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)shoot()});
+window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
+document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;const down=e=>{e.preventDefault();keys.add(k);if(k==='Space')shoot()};const up=e=>{e.preventDefault();keys.delete(k)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,up))});
+$('startBtn').addEventListener('click',begin);renderStats();reset();draw();
+})();
+</script>
+</body></html>
